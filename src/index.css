@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --borderColor: #775c2d;
+  --titleColor: #B5821D;
+  --InputBgColor: #221e1c;
+  --sideBarBgColor:#150f0a;
+  --sideBarHover:#31260F;
+  --mainBg:#080504;
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.7s ease-out forwards;
+}
+
+
+@font-face {
+  font-family: 'ZenithaClassic';
+  src: url('./assets/fonts/ZenithaClassic_PERSONAL_USE_ONLY.otf') format('openType');
+}
+
+@font-face {
+  font-family: 'Ralgine';
+  src: url('./assets/fonts/Ralgine DEMO VERSION.otf') format('openType');
+}
