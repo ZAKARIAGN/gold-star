@@ -1,4 +1,3 @@
-// routes/api.php
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -31,6 +30,22 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::post('/reservation', [reservationController::class, 'store']);
 
 });
+
+
+Route::middleware(['auth:sanctum', 'role:user'])->group(function () {
+
+    Route::post('/orders', [OrdersController::class, 'store']);
+    Route::post('/reservation', [reservationController::class, 'store']);
+
+});
+
+
+
+
+
+
+
+
 
 
 

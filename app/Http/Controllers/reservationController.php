@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reservation;
+use Carbon\Carbon;
 use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Str;
 
 class reservationController extends Controller
@@ -13,42 +15,61 @@ class reservationController extends Controller
     {
         $user = auth()->user();
 
-        $validated = $request->validate([
-            'reservation_date' => 'required|date|after_or_equal:today',
+
+        $validator = Validator::make($request->all(), [
+            'reservation_date' => 'required|date',
             'reservation_time' => 'required',
             'number_of_person' => 'required|integer|min:1',
-            'f_client_name' => 'nullable|string|max:255',
-            'l_client_name' => 'nullable|string|max:255',
-            'client_email' => 'nullable|email|max:255',
-            'client_phone' => 'nullable|string|max:20',
+            'f_client_name' => 'required|string|max:255',
+            'l_client_name' => 'required|string|max:255',
+            'client_email' => 'required|email|max:255',
+            'client_phone' => 'required|string|max:20',
             'note' => 'nullable|string|max:500',
-            'status' => 'required|in:pending,confirmed,canceled,completed,no_show',
-            'user_id' => 'nullable|exists:users,id',
-
         ]);
 
+        if ($validator->fails()) {
+            return response()->json([
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        
+        $reservationDateTime = Carbon::parse(
+            $request->reservation_date . ' ' . $request->reservation_time
+        );
+
+        if ($reservationDateTime <= Carbon::now()) {
+
+            $validator->errors()->add(
+                'reservation_date',
+                'Reservation must be in the future.'
+            );
+
+            return response()->json([
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $validated = $validator->validated();
 
         $reservation = Reservation::create([
-            'user_id' => $validated['user_id'] ?? ($user?->id ?? null),
-            'f_client_name' => $validated['f_client_name'] ?? ($user?->f_name ?? null),
-            'l_client_name' => $validated['l_client_name'] ?? ($user?->l_name ?? null),
-            'client_email' => $validated['client_email'] ?? $user?->email,
-            'client_phone' => $validated['client_phone'] ?? $user?->phone,
-            'reservation_date' => $validated["reservation_date"],
-            "reservation_time" => $validated["reservation_time"],
-            "number_of_person" => $validated["number_of_person"],
-            "note" => $validated["note"],
-            "status" => $validated["status"],
-            'reservation_ref' => Str::upper(Str::random(6)) . rand(100, 999),
-
+            'user_id' => $user?->id,
+            'f_client_name' => $validated['f_client_name'],
+            'l_client_name' => $validated['l_client_name'],
+            'client_email' => $validated['client_email'],
+            'client_phone' => $validated['client_phone'],
+            'reservation_date' => $validated['reservation_date'],
+            'reservation_time' => $validated['reservation_time'],
+            'number_of_person' => $validated['number_of_person'],
+            'note' => $validated['note'] ?? null,
+            'status' => "pending",
+            'reservation_ref' => \Str::upper(\Str::random(6)) . rand(100, 999),
         ]);
-
-
 
         return response()->json([
             "status" => true,
-            "message" => 'Reservation created successfully',
-            'reservation' => $reservation
+            "message" => "Reservation created successfully",
+            "reservation" => $reservation
         ], 201);
     }
 
