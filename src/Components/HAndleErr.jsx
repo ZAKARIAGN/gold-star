@@ -1,14 +1,19 @@
 export const HandleErr = (err, setErr) => {
   if (err.response && err.response.data) {
-    let errorJsonString = err.response.data.replace(
-      /^\/\/ routes\/api\.php\r\n/,
-      ""
-    );
-    let errorData;
-    try {
-      errorData = JSON.parse(errorJsonString);
-    } catch (parseErr) {
-      console.error("Error JSON parse error:", parseErr);
+    const data = err.response.data;
+    const errorData =
+      typeof data === "string"
+        ? (() => {
+            try {
+              const cleaned = data.replace(/^\/\/ routes\/api\.php\r\n/, "");
+              return JSON.parse(cleaned);
+            } catch {
+              return null;
+            }
+          })()
+        : data;
+
+    if (!errorData) {
       setErr({ general: "Something went wrong" });
       return;
     }

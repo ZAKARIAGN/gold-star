@@ -1,5 +1,5 @@
 import React from 'react'
-import SideBarAdmin from '../Components/SideBarAdmin'
+import SideBarAdmin from '../Components/navbar&sidebar/SideBarAdmin'
 import { Outlet } from 'react-router-dom'
 
 const AdminLayout = () => {
@@ -9,7 +9,6 @@ const AdminLayout = () => {
         <div className='flex-1 ml-0 overflow-y-auto p-5 bg-[var(--mainBg)] text-white'>
             <Outlet/>
         </div>
-
     </div>
   )
 }

@@ -11,8 +11,8 @@ import {
 
 const SideBarAdmin = () => {
   const location = useLocation();
-  const [isCollapse, setIsCollapse] = useState(false); // For Desktop
-  const [isMobileOpen, setIsMobileOpen] = useState(false); // For Mobile
+  const [isCollapse, setIsCollapse] = useState(false); 
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const menuItems = [
     { name: "Dashboard", path: "/admin/dashboard", icon: <Home size={18} /> },
@@ -37,7 +37,7 @@ const SideBarAdmin = () => {
 
       {/* MOBILE OVERLAY BACKDROP */}
       {isMobileOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
           onClick={() => setIsMobileOpen(false)}
         />

@@ -27,7 +27,7 @@ const ProductsTable = ({ onEdit }) => {
   const [query, setQuery] = useState("");
   const [tri, setTri] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8; // Slightly fewer for better card display
+  const itemsPerPage = 8;
 
   useEffect(() => {
     const fetchProduits = async () => {

@@ -200,7 +200,7 @@ const OrderTable = ({ view }) => {
                           className={`px-3 py-1 rounded-full text-xs font-bold border outline-none cursor-pointer transition-all ${statusStyles[order.status]}`}
                         >
                           {Object.keys(statusStyles).map((s) => (
-                            <option key={s} value={s} className="bg-black">
+                            <option key={s} value={s} className="bg-black text-yellow-400">
                               {s.toUpperCase()}
                             </option>
                           ))}
@@ -261,7 +261,7 @@ const OrderTable = ({ view }) => {
                   className={`w-full py-2 px-3 rounded-xl text-center text-sm font-bold border outline-none ${statusStyles[order.status]}`}
                 >
                   {Object.keys(statusStyles).map((s) => (
-                    <option key={s} value={s} className="bg-black">
+                    <option key={s} value={s} className="bg-black text-yellow-400">
                       {s.toUpperCase()}
                     </option>
                   ))}

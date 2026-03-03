@@ -6,11 +6,20 @@ import {
 } from "../../../Services/ReservationService";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { Calendar, ChevronFirst, ChevronLast, Clock, Eye, Filter, Hash, Users } from "lucide-react";
+import {
+  Calendar,
+  ChevronFirst,
+  ChevronLast,
+  Clock,
+  Eye,
+  Filter,
+  Hash,
+  Users,
+} from "lucide-react";
 import Input from "../../../Components/Input";
 import { updateStatus } from "../../../Services/ReservationService";
 
-const ReservationTable = ({view}) => {
+const ReservationTable = ({ view }) => {
   const { reservations, setReservations, refresh } = useContext(Context);
   const [err, setErr] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -61,7 +70,7 @@ const ReservationTable = ({view}) => {
 
   const filterReservations = dataSource.filter((res) => {
     const matchStatus = !filterStatus || res.status === filterStatus;
-     return matchStatus;
+    return matchStatus;
   });
 
   {
@@ -114,10 +123,13 @@ const ReservationTable = ({view}) => {
     }
 
     try {
+      setLoading(true);
       const data = await searchReservation(query, setErr);
       setReservationSearched(data || []);
     } catch (err) {
       console.log(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -137,23 +149,28 @@ const ReservationTable = ({view}) => {
     toast.success("Status updated");
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600"></div>
-      </div>
-    );
-  }
   return (
     <div className="w-full">
       {/* Search and Filters - Responsive Stack */}
       <div className="flex flex-col lg:flex-row justify-between mb-8 gap-4 px-2">
         <div className="w-full lg:w-1/3">
-          <Input type="text" placeholder="Search reference or client..." value={query} onChange={handleSearch} name="Search" />
+          <Input
+            type="text"
+            placeholder="Search reference or client..."
+            value={query}
+            onChange={handleSearch}
+            name="Search"
+          />
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-3/5">
-          <select value={filterStatus} onChange={(e) => { setFilterStatus(e.target.value); setCurrentPage(1); }}
-            className="bg-[#1d1609] text-white border border-[var(--borderColor)] rounded-xl p-3 flex-1 outline-none">
+          <select
+            value={filterStatus}
+            onChange={(e) => {
+              setFilterStatus(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="bg-[#1d1609] text-white border border-[var(--borderColor)] rounded-xl p-3 flex-1 outline-none"
+          >
             <option value="">All Statuses</option>
             <option value="pending">Pending</option>
             <option value="confirmed">Confirmed</option>
@@ -161,8 +178,14 @@ const ReservationTable = ({view}) => {
             <option value="completed">Completed</option>
             <option value="canceled">Canceled</option>
           </select>
-          <select onChange={(e) => { setTri(e.target.value); setCurrentPage(1); }} value={tri}
-            className="bg-[#1d1609] text-white border border-[var(--borderColor)] rounded-xl p-3 flex-1 outline-none">
+          <select
+            onChange={(e) => {
+              setTri(e.target.value);
+              setCurrentPage(1);
+            }}
+            value={tri}
+            className="bg-[#1d1609] text-white border border-[var(--borderColor)] rounded-xl p-3 flex-1 outline-none"
+          >
             <option value="">Sort By</option>
             <option value="date-asc">Date (Oldest)</option>
             <option value="date-desc">Date (Newest)</option>
@@ -173,17 +196,27 @@ const ReservationTable = ({view}) => {
       {/* MOBILE VIEW: Card Layout (Visible on small screens) */}
       <div className="grid grid-cols-1 gap-4 md:hidden px-2">
         {currentReservations.map((res) => (
-          <div key={res.id} className="bg-[#1a140a] border border-[#2f250f] rounded-2xl p-5 space-y-4">
+          <div
+            key={res.id}
+            className="bg-[#1a140a] border border-[#2f250f] rounded-2xl p-5 space-y-4"
+          >
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[var(--titleColor)] font-bold text-lg">{res.f_client_name} {res.l_client_name}</span>
+                <span className="text-[var(--titleColor)] font-bold text-lg">
+                  {res.f_client_name} {res.l_client_name}
+                </span>
                 <div className="flex items-center gap-2 text-gray-500 text-sm mt-1">
                   <Hash size={14} /> <span>{res.reservation_ref}</span>
                 </div>
               </div>
-              <button onClick={() => view(res)} className="p-2 bg-white/5 rounded-full text-[var(--titleColor)]"><Eye size={20} /></button>
+              <button
+                onClick={() => view(res)}
+                className="p-2 bg-white/5 rounded-full text-[var(--titleColor)]"
+              >
+                <Eye size={20} />
+              </button>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4 py-3 border-y border-[#2f250f]">
               <div className="flex items-center gap-2 text-gray-300 text-sm">
                 <Calendar size={14} className="text-gray-500" />
@@ -200,14 +233,27 @@ const ReservationTable = ({view}) => {
             </div>
 
             <div className="w-full">
-               <select value={res.status} onChange={(e) => handleChangeStatus(e, res.id)}
-                 className={`w-full px-3 py-2 rounded-xl bg-transparent border text-sm font-bold uppercase ${statusStyles[res.status]}`}>
-                 <option value="pending">Pending</option>
-                 <option value="confirmed">Confirmed</option>
-                 <option value="no_show">No show</option>
-                 <option value="completed">Completed</option>
-                 <option value="canceled">Canceled</option>
-               </select>
+              <select
+                value={res.status}
+                onChange={(e) => handleChangeStatus(e, res.id)}
+                className={`w-full px-3 py-2 rounded-xl bg-transparent border text-sm font-bold uppercase ${statusStyles[res.status]}`}
+              >
+                <option class="bg-black text-yellow-400" value="pending">
+                  Pending
+                </option>
+                <option class="bg-black text-yellow-400" value="confirmed">
+                  Confirmed
+                </option>
+                <option class="bg-black text-yellow-400" value="no_show">
+                  No show
+                </option>
+                <option class="bg-black text-yellow-400" value="completed">
+                  Completed
+                </option>
+                <option class="bg-black text-yellow-400" value="canceled">
+                  Canceled
+                </option>
+              </select>
             </div>
           </div>
         ))}
@@ -227,46 +273,106 @@ const ReservationTable = ({view}) => {
             </tr>
           </thead>
           <tbody className="bg-[var(--sideBarBgColor)]">
-
-            
-            {currentReservations.length == 0 ? (         <NoDataRow />):(currentReservations.map((res) => (
-              <tr key={res.id} className="border-b border-[#2f250f] hover:bg-[#261c0b] transition">
-                <td className="px-6 py-5 text-white font-medium">#{res.reservation_ref}</td>
-                <td className="px-6 py-5 text-gray-300">
-                  <div className="text-sm">{new Date(res.reservation_date).toLocaleDateString()}</div>
-                  <div className="text-xs text-gray-500">{res.reservation_time}</div>
-                </td>
-                <td className="px-6 py-5 text-[var(--titleColor)] font-semibold">{res.f_client_name} {res.l_client_name}</td>
-                <td className="px-6 py-5 text-center">{res.number_of_person}</td>
-                <td className="px-6 py-5 text-center">
-                  <select value={res.status} onChange={(e) => handleChangeStatus(e, res.id)}
-                    className={`px-3 py-1.5 rounded-lg bg-[#1a140a] border text-xs font-bold uppercase ${statusStyles[res.status]}`}>
-                    <option value="pending">Pending</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="no_show">No show</option>
-                    <option value="completed">Completed</option>
-                    <option value="canceled">Canceled</option>
-                  </select>
-                </td>
-                <td className="px-6 py-5 text-center">
-                  <button onClick={() => view(res)} className="p-2 hover:bg-[var(--titleColor)] hover:text-black rounded-full transition-all text-zinc-400"><Eye size={20} /></button>
+            {loading ? (
+              <tr>
+                <td colSpan={100} className="h-64">
+                  <div className="flex justify-center items-center h-full">
+                    <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600"></div>
+                  </div>
                 </td>
               </tr>
-            )))}
+            ) : currentReservations.length == 0 ? (
+              <NoDataRow />
+            ) : (
+              currentReservations.map((res) => (
+                <tr
+                  key={res.id}
+                  className="border-b border-[#2f250f] hover:bg-[#261c0b] transition"
+                >
+                  <td className="px-6 py-5 text-white font-medium">
+                    #{res.reservation_ref}
+                  </td>
+                  <td className="px-6 py-5 text-gray-300">
+                    <div className="text-sm">
+                      {new Date(res.reservation_date).toLocaleDateString()}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {res.reservation_time}
+                    </div>
+                  </td>
+                  <td className="px-6 py-5 text-[var(--titleColor)] font-semibold">
+                    {res.f_client_name} {res.l_client_name}
+                  </td>
+                  <td className="px-6 py-5 text-center">
+                    {res.number_of_person}
+                  </td>
+                  <td className="px-6 py-5 text-center">
+                    <select
+                      value={res.status}
+                      onChange={(e) => handleChangeStatus(e, res.id)}
+                      className={`px-3 py-1.5 rounded-lg bg-[#1a140a] border text-xs font-bold uppercase ${statusStyles[res.status]}`}
+                    >
+                      <option class="bg-black text-yellow-400" value="pending">
+                        Pending
+                      </option>
+                      <option
+                        class="bg-black text-yellow-400"
+                        value="confirmed"
+                      >
+                        Confirmed
+                      </option>
+                      <option class="bg-black text-yellow-400" value="no_show">
+                        No show
+                      </option>
+                      <option
+                        class="bg-black text-yellow-400"
+                        value="completed"
+                      >
+                        Completed
+                      </option>
+                      <option class="bg-black text-yellow-400" value="canceled">
+                        Canceled
+                      </option>
+                    </select>
+                  </td>
+                  <td className="px-6 py-5 text-center">
+                    <button
+                      onClick={() => view(res)}
+                      className="p-2 hover:bg-[var(--titleColor)] hover:text-black rounded-full transition-all text-zinc-400"
+                    >
+                      <Eye size={20} />
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
 
       {/* Shared Pagination */}
       <div className="flex justify-center items-center gap-2 py-10">
-        <button disabled={currentPage === 1} onClick={() => setCurrentPage(prev => prev - 1)} className="p-2 bg-[#31260F] rounded-lg disabled:opacity-30"><ChevronFirst size={20}/></button>
-        <span className="text-gray-400 text-sm mx-4">Page {currentPage} of {totalPages}</span>
-        <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(prev => prev + 1)} className="p-2 bg-[#31260F] rounded-lg disabled:opacity-30"><ChevronLast size={20}/></button>
+        <button
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+          className="p-2 bg-[#31260F] rounded-lg disabled:opacity-30"
+        >
+          <ChevronFirst size={20} />
+        </button>
+        <span className="text-gray-400 text-sm mx-4">
+          Page {currentPage} of {totalPages}
+        </span>
+        <button
+          disabled={currentPage === totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+          className="p-2 bg-[#31260F] rounded-lg disabled:opacity-30"
+        >
+          <ChevronLast size={20} />
+        </button>
       </div>
     </div>
   );
 };
-
 
 const NoDataRow = () => (
   <tr>

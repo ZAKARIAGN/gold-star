@@ -7,10 +7,9 @@ import { ToJson } from "../Components/ToJson";
 export const RegisterService = async (user, setErr, navigate) => {
   try {
     const res = await Api.post("/register", user);
-    
-    let data = ToJson(res)
 
-    toast.success(data.message || "Registration successful!", {
+
+    toast.success(res.data.message || "Registration successful!", {
       style: {
         width: "400px",
         height: "100px",
@@ -21,23 +20,18 @@ export const RegisterService = async (user, setErr, navigate) => {
       navigate("/login");
     }, 1000);
   } catch (err) {
-    HandleErr(err,setErr)
+    HandleErr(err, setErr);
   }
 };
-
-
-
-
-
 
 export const LoginService = async (user, setErr, navigate) => {
   try {
     const res = await Api.post("/login", user);
+    
 
-     let data = ToJson(res)
 
-    Cookies.set("token", data.user.token, { expires: 7, path: "/" });
-    toast.success(data.message || "Login successful!", {
+    Cookies.set("token", res.data.user.token, { expires: 7, path: "/" });
+    toast.success(res.data.message || "Login successful!", {
       style: {
         width: "500px",
         height: "100px",
@@ -45,7 +39,7 @@ export const LoginService = async (user, setErr, navigate) => {
       },
     });
     setTimeout(() => {
-      navigate(data.redirect_to);
+      navigate(res.data.redirect_to);
     }, 1000);
   } catch (err) {
     HandleErr(err, setErr);

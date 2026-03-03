@@ -1,39 +1,44 @@
 import { HandleErr } from "../Components/HAndleErr";
-import { ToJson } from "../Components/ToJson";
 import Api from "./api";
 
-export const getAllReservations = async (setErr) => {
+export const addReservation = async (reservation,setErr,navigate) => {
   try {
-    const res = await Api.get("/reservation");
-    let data = ToJson(res);
-    return data.reservations;
+    const res = await Api.post("/reservation",reservation);
+    navigate("user/home")
+    return res.data.reservations;
   } catch (e) {
     HandleErr(e, setErr);
   }
 };
 
+export const getAllReservations = async (setErr) => {
+  try {
+    const res = await Api.get("/reservation");
+    return res.data.reservations;
+  } catch (e) {
+    HandleErr(e, setErr);
+  }
+};
 
-export const searchReservation = async (query,setErr) => {
-  try{
-      if (!query.trim()) return []; 
+export const searchReservation = async (query, setErr) => {
+  try {
+    if (!query.trim()) return [];
 
-      const res = await Api.get(`/reservation/search/?q=${query}`);
-      let data = ToJson(res);
-      return data.reservations
-  }catch (err) {
+    const res = await Api.get(`/reservation/search/?q=${query}`);
+
+    return res.data.reservations;
+  } catch (err) {
     HandleErr(err, setErr);
     return [];
   }
-}
-
+};
 
 export const updateStatus = async (resID, newStatus, setErr) => {
   try {
     const res = await Api.patch(`/reservation/${resID}/status`, {
       status: newStatus,
     });
-    let data = ToJson(res);
-    return data.reservation;
+    return res.data.reservation;
   } catch (err) {
     HandleErr(err, setErr);
   }
