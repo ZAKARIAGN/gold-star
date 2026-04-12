@@ -28,4 +28,10 @@ class Product extends Model
     public function orderItems(){
         return $this->hasMany(OrderItem::class);
     }
+
+
+
+    public function items(){
+        return $this->hasMany(Cart_item::class);
+    }
 }

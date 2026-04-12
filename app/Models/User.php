@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Models;
-
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
@@ -15,9 +14,8 @@ class User extends Authenticatable
         'f_name',
         'l_name',
         'email',
-        'phone',
         'password',
-        'role_id'
+        'role_id',
     ];
 
        protected $hidden = [
@@ -43,6 +41,12 @@ public function reservation(){
 
 public function cart(){
     return $this->belongsTo(Cart::class);
+}
+
+
+
+public function contacts(){
+    return $this->hasMany(Contact::class);
 }
 
 

@@ -14,13 +14,11 @@ return new class extends Migration {
             $table->id();
             $table->string("ref")->unique();
             $table->foreignId("user_id")->nullable()->constrained()->onDelete("set null");
-            $table->string("f_client_name");
-            $table->string("l_client_name");
-            $table->string("client_email");
             $table->decimal("total_price", 10, 2);
             $table->enum('status', ['pending', 'confirmed', 'preparing', 'delivered', 'canceled']);
             $table->string("address");
             $table->string("client_phone");
+            $table->string("note");
             $table->timestamp('date')->useCurrent();
             $table->timestamps();
         });

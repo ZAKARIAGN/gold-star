@@ -10,9 +10,6 @@ class Reservation extends Model
         "reservation_date",
         "reservation_time",
         "number_of_person",
-        "f_client_name",
-        "l_client_name",
-        "client_email",
         "client_phone",
         "note",
         "reservation_ref",
@@ -22,7 +19,7 @@ class Reservation extends Model
     
     public $timestamps = false;
 
-    public function user_rev(){
+    public function user(){
         return $this->belongsTo(User::class);
     }
 }

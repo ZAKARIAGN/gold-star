@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string("f_name");
             $table->string("l_name");
             $table->string('email')->unique();
-            $table->string("phone");
             $table->string("password");
             $table->foreignId("role_id")->constrained("role")->cascadeOnDelete();
             $table->timestamps();

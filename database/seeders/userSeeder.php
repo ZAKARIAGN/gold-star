@@ -16,7 +16,7 @@ class userSeeder extends Seeder
     {
         User::firstOrCreate(
             ["email" => "admin@gmail.com"],
-            ['f_name' => 'admin', "l_name" => "admin", "phone" => "0649961829", "password" => Hash::make('admin123'), "role_id" => 1, "created_at" => now(), "updated_at" => now()]
+            ['f_name' => 'admin', "l_name" => "admin", "password" => Hash::make('admin123'), "role_id" => 1, "created_at" => now(), "updated_at" => now()]
         );
     }
 }

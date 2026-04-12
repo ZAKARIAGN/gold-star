@@ -16,9 +16,6 @@ return new class extends Migration {
             $table->date("reservation_date");
             $table->time("reservation_time");
             $table->integer("number_of_person");
-            $table->string("f_client_name");
-            $table->string("l_client_name");
-            $table->string("client_email");
             $table->string("client_phone");
             $table->text("note");
 

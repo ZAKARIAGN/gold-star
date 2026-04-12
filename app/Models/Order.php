@@ -10,13 +10,11 @@ class Order extends Model
     protected $fillable = [
         "ref",
         "user_id",
-        "f_client_name",
-        "l_client_name",
-        "client_email",
         "client_phone",
         "total_price",
         "status",
         "address",
+        "note",
     ];
 
 

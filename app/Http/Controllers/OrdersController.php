@@ -2,23 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
+use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
 
 class OrdersController extends Controller
 {
     public function store(Request $request)
     {
-        $user = auth()->user();
+        $userId = auth()->id();
         $validated = $request->validate([
             'user_id' => 'nullable|exists:users,id',
-            'f_client_name' => 'nullable|string|max:255',
-            'l_client_name' => 'nullable|string|max:255',
-            'client_email' => 'nullable|email|max:255',
             'client_phone' => 'nullable|string|max:20',
-            'status' => 'required|in:pending,confirmed,preparing,delivered,canceled',
             'address' => 'required|string|max:255',
+            "note" => "nullable|string|max:500",
             'items' => 'required|array|min:1',
             'items.*.product_id' => 'required|exists:products,id',
             'items.*.qtte' => 'required|integer|min:1',
@@ -32,13 +31,10 @@ class OrdersController extends Controller
         }
 
         $order = Order::create([
-            'user_id' => $validated['user_id'] ?? null,
-            'f_client_name' => $validated['f_client_name'] ?? ($user?->f_name ?? null),
-            'l_client_name' => $validated['l_client_name'] ?? ($user?->l_name ?? null),
-            'client_email' => $validated['client_email'] ?? $user?->email,
-            'client_phone' => $validated['client_phone'] ?? $user?->phone,
+            'user_id' => $userId,
+            'client_phone' => $validated['client_phone'],
+            'note' => $validated["note"] ?? "",
             'total_price' => $totalPrice,
-            'status' => $validated['status'],
             'address' => $validated['address'],
 
         ]);
@@ -52,8 +48,21 @@ class OrdersController extends Controller
                 'name' => $product->name,
                 'qtte' => $item['qtte'],
                 'price' => $product->price,
+                "status" => "pending",
                 'total_price' => $product->price * $item['qtte'],
             ]);
+        }
+
+
+        if (auth()->check()) {
+            $userID = auth()->id();
+
+            $cart = \App\Models\Cart::where("user_id", $userID)->first();
+
+            if ($cart) {
+                $cart->Cart_items()->delete();
+                $cart->delete();
+            }
         }
 
 
@@ -94,7 +103,7 @@ class OrdersController extends Controller
 
     public function index()
     {
-        $orders = Order::with("items.itemProduct")->get();
+        $orders = Order::with("user")->with("items.itemProduct")->get();
         return response()->json([
             'status' => true,
             'orders' => $orders
@@ -122,6 +131,23 @@ class OrdersController extends Controller
         return response()->json([
             'status' => true,
             'orders' => $orders
+        ]);
+    }
+
+
+
+
+
+    public function getOrdersByUser()
+    {
+        $userID = auth()->id();
+        $orders = Order::where("user_id", $userID)
+            ->with("user")
+            ->with("items.itemProduct")
+            ->get();
+        return response()->json([
+            "status" => true,
+            "orders" => $orders
         ]);
     }
 }

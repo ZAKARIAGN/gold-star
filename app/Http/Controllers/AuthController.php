@@ -24,12 +24,6 @@ class AuthController extends Controller
                 'unique:users,email',
                 'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/'
             ],
-            'phone' => [
-                'required',
-                'string',
-                'max:255',
-                'regex:/^[0-9]{10}$/'
-            ],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -47,7 +41,6 @@ class AuthController extends Controller
             "f_name" => $request->f_name,
             "l_name" => $request->l_name,
             "email" => $request->email,
-            "phone" => $request->phone,
             "password" => Hash::make($request->password),
             "role_id" => $role->id
         ]);
@@ -56,7 +49,6 @@ class AuthController extends Controller
         $input['f_name'] = $user->f_name;
         $input['l_name'] = $user->l_name;
         $input['email'] = $user->email;
-        $input['phone'] = $user->phone;
         $input['role_id'] = $user->role_id;
 
 
@@ -102,7 +94,6 @@ class AuthController extends Controller
             'name_f' => $user->f_name,
             'name_l' => $user->l_name,
             'email' => $user->email,
-            'phone' => $user->phone,
             'role_id' => $user->role_id,
             'token' => $token,
         ];

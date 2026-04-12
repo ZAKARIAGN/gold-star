@@ -20,9 +20,6 @@ class reservationController extends Controller
             'reservation_date' => 'required|date',
             'reservation_time' => 'required',
             'number_of_person' => 'required|integer|min:1',
-            'f_client_name' => 'required|string|max:255',
-            'l_client_name' => 'required|string|max:255',
-            'client_email' => 'required|email|max:255',
             'client_phone' => 'required|string|max:20',
             'note' => 'nullable|string|max:500',
         ]);
@@ -54,9 +51,6 @@ class reservationController extends Controller
 
         $reservation = Reservation::create([
             'user_id' => $user?->id,
-            'f_client_name' => $validated['f_client_name'],
-            'l_client_name' => $validated['l_client_name'],
-            'client_email' => $validated['client_email'],
             'client_phone' => $validated['client_phone'],
             'reservation_date' => $validated['reservation_date'],
             'reservation_time' => $validated['reservation_time'],
@@ -98,7 +92,16 @@ class reservationController extends Controller
 
     public function index()
     {
-        $reservation = Reservation::get();
+        $reservation = Reservation::with("user")->get();
+        return response()->json([
+            'status' => true,
+            'reservations' => $reservation
+        ], 200);
+    }
+
+
+    public function getReservationByUser(){
+        $reservation = Reservation::where("user_id",auth()->id())->with("user")->get();
         return response()->json([
             'status' => true,
             'reservations' => $reservation

@@ -17,7 +17,7 @@ class Cart extends Model
         return $this->belongsTo(User::class);
     }
 
-    function Cart_item(){
+    function Cart_items(){
         return $this->hasMany(Cart_item::class);
     }
 }
