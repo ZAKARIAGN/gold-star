@@ -1,93 +1,120 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import heroBg from "../../../assets/img/hero-restaurant.jpg";
+import { ChevronDown, ArrowRight, Sparkles } from "lucide-react";
+import bg from "../../../assets/img/Gemini_Generated_Image_yvxutpyvxutpyvxu.png";
 
 const Hero = () => {
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
-      <motion.div
-        initial={{ scale: 1.2, opacity: 0 }}
-        animate={{ scale: 1, opacity: 0.5 }}
-        transition={{ duration: 2, ease: "easeOut" }}
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      ></motion.div>
+    <section className="relative min-h-screen w-full flex items-center overflow-hidden bg-[#050505]">
+      {/* Background Image with Parallax-like feel */}
+      <div className="absolute inset-0 z-0">
+        <motion.div
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.5 }}
+          transition={{ duration: 2, ease: "easeOut" }}
+          className="w-full h-full bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${bg})` }}
+        />
+        {/* Gradients bach n-blendiw l-image m3a l-content */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+      </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black"></div>
+      {/* Floating Gold Ornaments (Vibe andaloussia) */}
+      <div className="absolute top-1/4 right-10 w-64 h-64 border border-[#D4AF37]/5 rounded-full animate-pulse pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/2 w-96 h-96 border border-[#D4AF37]/5 rounded-full animate-[ping_10s_infinite] pointer-events-none opacity-20" />
 
-      <div className="relative z-10 text-center flex flex-col gap-8 items-center max-w-4xl px-4">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
+      {/* Main Content */}
+      <div className="relative z-10 w-full max-w-[1400px] px-8 md:px-20 pt-20">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="flex items-center gap-4 mb-8"
+        >
+          <div className="h-[1px] w-12 bg-gradient-to-r from-[#D4AF37] to-transparent" />
+          <div className="flex items-center gap-2">
+            <Sparkles size={12} className="text-[#D4AF37] animate-pulse" />
+            <p className="text-[#D4AF37] text-[10px] md:text-[11px] font-black tracking-[0.5em] uppercase">
+              L'Héritage de la Gastronomie Royale
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          style={{ fontFamily: "Esmarya" }}
-          className="text-[var(--titleColor)] text-2xl tracking-[0.4em] uppercase"
+          transition={{ duration: 1.2, delay: 0.8 }}
         >
-          Fine Dining Restaurant
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          style={{ fontFamily: "ZenithaClassic" }}
-          className="text-7xl md:text-9xl leading-tight text-white"
-        >
-          The Golden <br />
-          <span className="bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-800 bg-clip-text text-transparent">
-            Star
-          </span>
-        </motion.h1>
+          <h1 className="font-serif text-[60px] md:text-[120px] leading-[0.85] text-white mb-8">
+            L'Étoile
+            <br />
+            <span className="italic font-light text-[#D4AF37] drop-shadow-[0_0_30px_rgba(212,175,55,0.3)]">
+              d'Or
+            </span>
+          </h1>
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="text-zinc-400 text-lg md:text-xl max-w-2xl font-light italic leading-relaxed"
+          transition={{ duration: 1.5, delay: 1.2 }}
+          className="text-gray-400 text-sm md:text-lg max-w-[450px] font-medium leading-relaxed mb-12 border-l-2 border-[#D4AF37]/20 pl-6"
         >
-          A symphony of flavors where French culinary art meets excellence.
-          Every dish tells a story, every bite is an emotion.
+          Bienvenue dans un sanctuaire de saveurs où chaque détail est une œuvre
+          d'art. Goûtez à l'excellence andalouse revisitée avec passion.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5 }}
-          className="flex flex-col md:flex-row gap-6 mt-6"
+          transition={{ duration: 0.8, delay: 1.6 }}
+          className="flex flex-wrap items-center gap-6"
         >
+          {/* Primary Button: Royal Gold (Thin Border) */}
           <Link
-            to={"/reservation"}
-            className="relative group overflow-hidden bg-[var(--titleColor)] px-10 py-4 rounded-full text-black font-bold tracking-[0.1em] transition-all duration-300"
+            to="/user/reservation"
+            className="relative group px-10 py-5 rounded-full transition-all duration-500 flex items-center justify-center overflow-hidden"
           >
-            <span className="relative z-10">BOOK A TABLE</span>
-            <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            {/* Animated Border using a pseudo-element */}
+            <div className="absolute inset-0 rounded-full border border-[#D4AF37] group-hover:bg-[#D4AF37] transition-all duration-500 shadow-[0_0_15px_rgba(212,175,55,0.2)] group-hover:shadow-[#D4AF37]/50" />
+
+            <span className="relative z-10 text-[#D4AF37] group-hover:text-black font-black text-[10px] tracking-[0.3em] uppercase flex items-center gap-3 transition-colors duration-500">
+              Réserver l'Expérience
+              <ArrowRight
+                size={14}
+                className="group-hover:translate-x-2 transition-transform duration-500"
+              />
+            </span>
           </Link>
+
+          {/* Secondary Button: Outline Gold */}
           <Link
-            to={"/menu"}
-            className="border border-[var(--titleColor)] text-[var(--titleColor)] px-10 py-4 rounded-full font-bold tracking-[0.1em] hover:bg-[var(--titleColor)] hover:text-black transition-all duration-300"
+            to="/user/menu"
+            className="group px-10 py-5 rounded-full border border-[#D4AF37]/30 text-white font-black text-[10px] tracking-[0.3em] uppercase hover:bg-[#D4AF37]/10 hover:border-[#D4AF37] transition-all duration-500 active:scale-95 flex items-center justify-center"
           >
-            EXPLORE THE MENU
+            Explorer le menu
           </Link>
         </motion.div>
       </div>
 
+      {/* Refined Scroll indicator */}
       <motion.div
         animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-        className="absolute bottom-10 text-[var(--titleColor)]"
+        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
       >
-        <svg
-          width="30"
-          height="30"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
-        </svg>
+        <div className="w-[1px] h-12 bg-gradient-to-b from-[#D4AF37] to-transparent" />
+        <span className="text-[#D4AF37] text-[8px] font-black tracking-[0.5em] uppercase opacity-60">
+          Découvrir
+        </span>
       </motion.div>
+
+      {/* Side Decorative Text */}
+      <div className="absolute right-10 top-1/2 -rotate-90 origin-right text-[#D4AF37]/10 text-[60px] font-serif font-black uppercase pointer-events-none hidden lg:block">
+        Tradition & Luxe
+      </div>
     </section>
   );
 };

@@ -1,121 +1,147 @@
-import { Calendar, Clock, UserRound } from "lucide-react";
+import { Calendar, Clock, UserRound, ArrowRight, Sparkles } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-const ResSection = () => {
-  const steps = [
-    {
-      icon: <Calendar className="text-white size-7" strokeWidth={2.5} />,
-      title: "Choose the Date",
-      desc: "Select the perfect day for your dining experience",
-      color: "from-[#BF953F] to-[#B38728]",
-      glow: "bg-[#D4AF37]/30",
-    },
-    {
-      icon: <Clock className="text-white size-7" strokeWidth={2.5} />,
-      title: "Select the Time",
-      desc: "Lunch or dinner, according to your preference",
-      color: "from-[#BF953F] to-[#B38728]",
-      glow: "bg-[#D4AF37]/30",
-    },
-    {
-      icon: <UserRound className="text-white size-7" strokeWidth={2.5} />,
-      title: "Number of Guests",
-      desc: "Whether a couple or a group, we welcome you",
-      color: "from-[#BF953F] to-[#B38728]",
-      glow: "bg-[#D4AF37]/30",
-    },
-  ];
+const steps = [
+  {
+    icon: <Calendar className="text-[#D4AF37] size-7" strokeWidth={1.5} />,
+    title: "Choisir la Date",
+    desc: "Sélectionnez le jour idéal pour votre expérience gastronomique.",
+    n: "I",
+  },
+  {
+    icon: <Clock className="text-[#D4AF37] size-7" strokeWidth={1.5} />,
+    title: "Choisir l'Heure",
+    desc: "Déjeuner ou dîner, selon vos envies et votre emploi du temps.",
+    n: "II",
+  },
+  {
+    icon: <UserRound className="text-[#D4AF37] size-7" strokeWidth={1.5} />,
+    title: "Nombre d'Invités",
+    desc: "En couple ou en groupe, nous préparons votre table avec soin.",
+    n: "III",
+  },
+];
 
+const ResSection = () => {
   return (
-    <div className="flex flex-col items-center py-24 px-4">
-      <div className="flex flex-col items-center gap-6 mb-16">
-        <h1
-          style={{ fontFamily: "ZenithaClassic" }}
-          className="text-6xl md:text-5xl text-center leading-tight"
+    <section className="relative flex flex-col items-center py-32 px-6 bg-[#050505] overflow-hidden">
+      {/* Background Decor - Luxury Gold Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30 pointer-events-none" />
+
+      {/* Header */}
+      <div className="relative z-10 flex flex-col items-center gap-6 mb-24 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center gap-4"
         >
-          Live an{" "}
-          <span className="bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-800 bg-clip-text text-transparent">
-            Unforgettable
-          </span>{" "}
-          Experience
-        </h1>
-        <p className="text-center text-[var(--WarmTaupe)] max-w-[600px] text-xl leading-relaxed">
-          Book your table and let yourself be transported on a gastronomic
-          journey where every detail matters.
-        </p>
+          <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D4AF37] block" />
+          <p className="text-[#D4AF37] text-[11px] font-black tracking-[0.6em] uppercase flex items-center gap-2">
+            <Sparkles size={12} className="animate-pulse" /> Privilège
+          </p>
+          <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D4AF37] block" />
+        </motion.div>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="font-serif text-5xl md:text-7xl text-white leading-tight"
+        >
+          Réserver Votre <br />
+          <span className="italic font-light text-[#D4AF37] drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+            Instant Royal
+          </span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+          className="text-gray-400 max-w-lg text-sm md:text-base font-medium leading-relaxed opacity-80"
+        >
+          Une table d'exception vous attend. Suivez ces étapes pour garantir
+          votre place au cœur de l'excellence.
+        </motion.p>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-9 w-full max-w-7xl">
-        {steps.map((step, index) => (
+      {/* Cards - Luxury Glassmorphism */}
+      <div className="relative z-10 flex flex-wrap justify-center gap-10 w-full max-w-6xl mb-24">
+        {steps.map((step, i) => (
           <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
+            key={i}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
-            whileHover={{ y: -12 }}
-            className="group relative flex flex-1 min-w-[300px] flex-col gap-6 items-center border border-[var(--sideBarHover)] 
-                       rounded-2xl py-12 px-8 bg-white/5 backdrop-blur-sm
-                       transition-all duration-500 cursor-pointer
-                       hover:border-[var(--titleColor)]/40 hover:bg-white/10
-                       hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] 
-                       hover:shadow-[var(--titleColor)]/10"
+            transition={{ duration: 0.8, delay: i * 0.2 }}
+            className="group relative flex-1 min-w-[280px] max-w-[340px] flex flex-col items-center gap-8 bg-white/[0.02] border border-white/5 rounded-[3rem] py-16 px-10 text-center transition-all duration-700 hover:border-[#D4AF37]/40 hover:bg-white/[0.04] shadow-2xl"
           >
-            <div className="relative">
-              <div className="absolute inset-0 bg-amber-500/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Roman Step Number */}
+            <span className="absolute top-10 right-10 text-4xl font-serif italic font-black text-white/5 group-hover:text-[#D4AF37]/10 transition-colors duration-700">
+              {step.n}
+            </span>
 
-              <div
-                className={`relative p-5 rounded-full bg-gradient-to-tr ${step.color} 
-                              shadow-[0_10px_20px_rgba(245,158,11,0.3)] 
-                              group-hover:scale-110 group-hover:rotate-[10deg] transition-transform duration-500`}
-              >
+            {/* Icon Container with Glow */}
+            <div className="relative">
+              <div className="absolute inset-0 bg-[#D4AF37]/20 blur-xl rounded-full scale-0 group-hover:scale-150 transition-transform duration-700" />
+              <div className="relative w-20 h-20 bg-[#0A0A0A] border border-white/10 rounded-3xl flex items-center justify-center group-hover:border-[#D4AF37]/50 group-hover:-translate-y-2 transition-all duration-700 shadow-inner">
                 {step.icon}
               </div>
             </div>
-            <div className="text-center space-y-4">
-              <h1
-                className="text-2xl font-bold text-[var(--titleColor)]/90 
-                             group-hover:text-[var(--titleColor)] transition-colors duration-300"
-              >
+
+            <div className="space-y-4">
+              <h3 className="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors duration-500">
                 {step.title}
-              </h1>
-              <p className="text-[var(--WarmTaupe)] leading-relaxed text-base">
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed font-medium px-2 group-hover:text-gray-300 transition-colors duration-500">
                 {step.desc}
               </p>
             </div>
-            <div
-              className={`absolute bottom-0 h-1 w-0 bg-gradient-to-r ${step.color} 
-                            rounded-full transition-all duration-700 group-hover:w-2/3`}
-            />
+
+            {/* Subtle bottom line */}
+            <div className="w-10 h-[1px] bg-white/10 group-hover:w-full group-hover:bg-[#D4AF37]/30 transition-all duration-700" />
           </motion.div>
         ))}
       </div>
+
+      {/* Final Call to Action */}
       <motion.div
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative z-10 flex justify-center"
       >
         <Link
-          to={"/reservation"}
-          className="inline-block border border-[var(--titleColor)] w-72 rounded-full py-4 px-8 mt-32 mb-20 tracking-[0.4em] text-center text-sm font-bold text-[var(--titleColor)] overflow-hidden relative group transition-all duration-500 shadow-lg hover:shadow-[var(--titleColor)]/40"
-          style={{ fontFamily: "Esmarya" }}
+          to="/user/reservation"
+          className="relative group inline-flex items-center justify-center px-16 py-6 overflow-hidden rounded-full transition-all duration-700 shadow-[0_0_30px_rgba(212,175,55,0.05)] hover:shadow-[0_0_60px_rgba(212,175,55,0.25)]"
         >
+          {/* Animated Shimmer Border */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#8B6508] via-[#FFD700] to-[#8B6508] animate-[shimmer_5s_infinite]" />
 
-          <span className="relative z-10 text-white group-hover:text-black transition-colors duration-500">
-            BOOK NOW
+          {/* Inner Body - Inset de 1px pour un contour plus fin et élégant */}
+          <div className="absolute inset-[1px] bg-black rounded-full group-hover:bg-transparent transition-all duration-500" />
+
+          {/* Content Layer */}
+          <span className="relative z-10 text-[#D4AF37] group-hover:text-black font-black text-[11px] tracking-[0.5em] uppercase flex items-center gap-4 transition-all duration-500">
+            Réserver Maintenant
+            <ArrowRight
+              size={16}
+              className="group-hover:translate-x-3 transition-transform duration-500 ease-in-out"
+            />
           </span>
 
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[var(--titleColor)] to-[#D4AF37] 
-                    translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500"
-          ></div>
-
-          <div className="absolute inset-0 group-hover:opacity-0 transition-opacity duration-500"></div>
+          {/* Interactive Highlight */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </Link>
       </motion.div>
-    </div>
+    </section>
   );
 };
 

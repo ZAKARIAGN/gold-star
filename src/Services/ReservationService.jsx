@@ -4,7 +4,7 @@ import Api from "./api";
 export const addReservation = async (reservation,setErr,navigate) => {
   try {
     const res = await Api.post("/reservation",reservation);
-    navigate("user/home")
+    navigate("/user/home")
     return res.data.reservations;
   } catch (e) {
     HandleErr(e, setErr);
@@ -14,6 +14,15 @@ export const addReservation = async (reservation,setErr,navigate) => {
 export const getAllReservations = async (setErr) => {
   try {
     const res = await Api.get("/reservation");
+    return res.data.reservations;
+  } catch (e) {
+    HandleErr(e, setErr);
+  }
+};
+
+export const getReservationsByUser = async (setErr) => {
+  try {
+    const res = await Api.get("/reservation-history");
     return res.data.reservations;
   } catch (e) {
     HandleErr(e, setErr);

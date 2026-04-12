@@ -73,3 +73,13 @@ export const SearchProduct = async(query,setErr)=>{
       HandleErr(err,setErr)
     }
 }
+
+
+export const GetProductById = async (setErr,DishId) => {
+  try {
+    const res = await Api.get(`/products/${DishId}`);
+    return res.data.product;
+  } catch (err) {
+    HandleErr(err, setErr);
+  }
+};

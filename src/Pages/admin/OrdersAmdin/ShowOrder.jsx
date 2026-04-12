@@ -1,140 +1,137 @@
-import { ShoppingBag, User, X, MapPin, Tag, Phone } from "lucide-react";
+import { ShoppingBag, User, X, MapPin, Tag, Phone, CreditCard, Sparkles, Hash } from "lucide-react";
 import React from "react";
 
 const ShowOrder = ({ order, onClose }) => {
   if (!order) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/70 backdrop-blur-md z-[100] p-2 md:p-4">
-      {/* MODAL CONTAINER */}
-      <div className="bg-[var(--mainBg)] border border-[var(--borderColor)] w-full max-w-2xl rounded-2xl md:rounded-3xl shadow-2xl flex flex-col max-h-[95vh] md:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in duration-200">
-        {/* HEADER */}
-        <div className="flex justify-between items-center p-4 md:p-6 border-b border-[var(--borderColor)] bg-[var(--titleColor)]/5">
-          <div className="flex items-center gap-3 md:gap-4">
-            <div className="bg-[var(--titleColor)] p-2.5 md:p-3 rounded-xl shadow-lg">
-              <ShoppingBag className="text-[var(--mainBg)] w-5 h-5 md:w-6 md:h-6" />
+    <div className="fixed inset-0 flex items-center justify-center bg-black/90 backdrop-blur-md z-[110] p-2 md:p-4 animate-in fade-in duration-300">
+      
+
+      <div className="bg-[#0A0A0A] w-full max-w-2xl rounded-[3rem] shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col max-h-[95vh] overflow-hidden animate-in zoom-in-95 duration-500 border border-white/5 relative">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/10 blur-[60px] rounded-full -z-10" />
+        <div className="flex justify-between items-center p-8 md:p-10 border-b border-white/5 bg-white/[0.02]">
+          <div className="flex items-center gap-5">
+            <div className="bg-gradient-to-br from-[#8B6508] to-[#D4AF37] p-4 rounded-[1.5rem] shadow-xl text-black">
+              <ShoppingBag size={24} strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className="font-bold text-lg md:text-2xl text-[var(--titleColor)] leading-none">
-                Order Details
+              <h1 className="font-serif text-2xl md:text-3xl text-white tracking-tight">
+                Bon de <span className="text-[#D4AF37] italic font-light">Commande</span>
               </h1>
-              <p className="text-[10px] md:text-xs opacity-60 tracking-widest uppercase mt-1">
-                Ref: {order.ref || "N/A"}
-              </p>
+              <div className="flex items-center gap-2 mt-1">
+                <Hash size={12} className="text-[#D4AF37]" />
+                <span className="text-[10px] font-black text-gray-500 tracking-[0.3em] uppercase">
+                  SÉRIE: {order.ref || "N/A"}
+                </span>
+              </div>
             </div>
           </div>
           <button
-            className="p-2 rounded-xl border border-[var(--borderColor)] hover:bg-red-500 hover:text-white transition-all active:scale-95"
+            className="p-3 rounded-2xl bg-white/5 text-gray-400 hover:text-[#D4AF37] hover:bg-white/10 transition-all border border-white/5"
             onClick={onClose}
           >
-            <X className="w-5 h-5" />
+            <X size={20} />
           </button>
         </div>
 
-        {/* SCROLLABLE CONTENT */}
-        <div className="overflow-y-auto p-4 md:p-6 space-y-6">
-          {/* INFO TILES GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+        <div className="overflow-y-auto p-8 md:p-10 space-y-10 custom-scrollbar">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <InfoTile
-              icon={<User size={18} />}
-              label="Client"
-              value={`${order.l_client_name} ${order.f_client_name}`}
+              icon={<User />}
+              label="Propriétaire"
+              value={`${order.user.f_name} ${order.user.l_name}`}
+              subValue={order.user.email}
             />
             <InfoTile
-              icon={<Phone size={18} />}
-              label="Contact"
+              icon={<Phone />}
+              label="Ligne Directe"
               value={order.client_phone}
             />
             <div className="sm:col-span-2">
               <InfoTile
-                icon={<MapPin size={18} />}
-                label="Delivery Address"
+                icon={<MapPin />}
+                label="Destination de Livraison"
                 value={order.address}
               />
             </div>
           </div>
 
-          {/* ARTICLES SECTION */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 px-1">
-              <Tag size={16} className="text-[var(--titleColor)]" />
-              <h2 className="text-xs font-black uppercase tracking-widest opacity-70">
-                Items List
-              </h2>
+          <div className="space-y-6">
+            <div className="flex items-center justify-between px-2">
+              <div className="flex items-center gap-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+                  Détails des Prestations
+                </h2>
+              </div>
+              <span className="text-[9px] font-black bg-[#D4AF37]/10 px-3 py-1.5 rounded-full text-[#D4AF37] border border-[#D4AF37]/20">
+                {order?.items?.length || 0} ARTICLES
+              </span>
             </div>
 
-            {/* RESPONSIVE TABLE CONTAINER */}
-            <div className="border border-[var(--borderColor)] rounded-2xl overflow-hidden bg-[var(--titleColor)]/5">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse min-w-[400px]">
-                  <thead className="bg-[var(--titleColor)]/10 text-[var(--titleColor)] text-[10px] uppercase font-bold">
-                    <tr>
-                      <th className="p-4">Product</th>
-                      <th className="p-4 text-center">Qty</th>
-                      <th className="p-4 text-right">Subtotal</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--borderColor)]/30">
-                    {order?.items && order.items.length > 0 ? (
-                      order.items.map((item, index) => (
-                        <tr
-                          key={item.id || index}
-                          className="hover:bg-[var(--titleColor)]/5 transition-colors"
-                        >
-                          <td className="p-4 font-medium text-sm text-white">
-                            {item.name}
-                          </td>
-                          <td className="p-4 text-center">
-                            <span className="bg-[var(--mainBg)] border border-[var(--borderColor)] px-2.5 py-1 rounded-lg text-xs font-black">
-                              {item.qtte}
-                            </span>
-                          </td>
-                          <td className="p-4 text-right font-bold text-[var(--titleColor)]">
-                            {item.total_price}{" "}
-                            <span className="text-[10px]">DH</span>
-                          </td>
-                        </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td
-                          colSpan="3"
-                          className="p-8 text-center opacity-50 italic text-sm"
-                        >
-                          No items found for this order.
+            <div className="bg-white/[0.02] rounded-[2.5rem] border border-white/5 overflow-hidden">
+              <table className="w-full text-left">
+                <thead className="bg-white/[0.03] text-gray-500 text-[9px] uppercase font-black tracking-[0.2em] border-b border-white/5">
+                  <tr>
+                    <th className="px-8 py-6">Produit</th>
+                    <th className="px-8 py-6 text-center">Qté</th>
+                    <th className="px-8 py-6 text-right">Montant</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.03]">
+                  {order?.items?.length > 0 ? (
+                    order.items.map((item, index) => (
+                      <tr key={item.id || index} className="group transition-colors">
+                        <td className="px-8 py-6">
+                          <p className="font-bold text-gray-300 text-sm group-hover:text-white transition-colors">
+                            {item.item_product.name}
+                          </p>
+                        </td>
+                        <td className="px-8 py-6 text-center">
+                          <span className="text-xs font-black text-[#D4AF37]">
+                            ×{item.qtte}
+                          </span>
+                        </td>
+                        <td className="px-8 py-6 text-right font-serif text-white text-base">
+                          {item.total_price} <span className="text-[10px] text-[#D4AF37] font-sans not-italic font-black">DH</span>
                         </td>
                       </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="3" className="p-10 text-center text-gray-600 italic text-xs tracking-widest">
+                        Aucune donnée disponible
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
-
-        {/* FOOTER */}
-        <div className="p-4 md:p-6 border-t border-[var(--borderColor)] bg-[var(--titleColor)]/5 flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <div className="p-8 md:p-10 bg-white/[0.02] border-t border-white/5 flex flex-col sm:flex-row gap-8 justify-between items-center">
           <div className="text-center sm:text-left">
-            <p className="text-[10px] font-black opacity-50 uppercase tracking-widest mb-1">
-              Grand Total
+            <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em] mb-2">
+              Total à Régler
             </p>
-            <div className="flex items-baseline justify-center sm:justify-start gap-1">
-              <span className="text-3xl md:text-4xl font-black text-[var(--titleColor)] tracking-tight">
+            <div className="flex items-baseline justify-center sm:justify-start gap-2">
+              <span className="text-5xl font-serif text-white tracking-tighter">
                 {order.total_price}
               </span>
-              <span className="text-sm font-bold opacity-70">DH</span>
+              <span className="text-sm font-black text-[#D4AF37]">MAD</span>
             </div>
           </div>
 
-          <div className="flex flex-col items-center sm:items-end gap-2 w-full sm:w-auto">
-            <div
-              className={`px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-[var(--titleColor)]/30 bg-[var(--titleColor)]/10 text-[var(--titleColor)]`}
-            >
-              {order.status || "Processing"}
-            </div>
-            <p className="text-[10px] opacity-40 italic font-medium">
-              Payment on delivery
-            </p>
+          <div className="flex flex-col items-center sm:items-end gap-4 w-full sm:w-auto">
+             <div className="flex items-center gap-3 bg-black border border-white/10 px-5 py-2.5 rounded-2xl shadow-inner">
+                <CreditCard size={14} className="text-[#D4AF37]" />
+                <span className="text-[9px] font-black uppercase text-gray-400 tracking-widest">Cash on Delivery</span>
+             </div>
+             <div className="flex items-center gap-2 px-10 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.3em] bg-[#D4AF37] text-black shadow-[0_10px_30px_rgba(212,175,55,0.2)]">
+                <Sparkles size={12} />
+                {order.status || "Traitement"}
+             </div>
           </div>
         </div>
       </div>
@@ -142,19 +139,23 @@ const ShowOrder = ({ order, onClose }) => {
   );
 };
 
-// Updated InfoTile for better mobile padding
-const InfoTile = ({ icon, label, value }) => (
-  <div className="flex items-center sm:items-start gap-3 md:gap-4 p-3 md:p-4 rounded-2xl border border-[var(--borderColor)]/50 bg-[var(--titleColor)]/5 hover:bg-[var(--titleColor)]/[0.08] transition-all">
-    <div className="bg-[var(--mainBg)] p-2 md:p-2.5 rounded-xl border border-[var(--borderColor)] text-[var(--titleColor)] shrink-0 shadow-sm">
-      {React.cloneElement(icon, { size: 18 })}
+const InfoTile = ({ icon, label, value, subValue }) => (
+  <div className="flex items-start gap-5 p-5 rounded-[2rem] border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] transition-all group">
+    <div className="bg-white/5 p-3 rounded-2xl text-[#D4AF37] group-hover:scale-110 transition-transform duration-500">
+      {React.cloneElement(icon, { size: 20, strokeWidth: 1.5 })}
     </div>
-    <div className="min-w-0 flex-1">
-      <p className="text-[10px] uppercase font-black opacity-40 mb-1 tracking-tight">
+    <div className="min-w-0">
+      <p className="text-[9px] uppercase font-black text-gray-600 mb-1 tracking-widest">
         {label}
       </p>
-      <p className="text-xs md:text-sm font-bold truncate text-white">
+      <p className="text-sm font-bold text-gray-200 truncate">
         {value}
       </p>
+      {subValue && (
+        <p className="text-[10px] font-medium text-gray-500 truncate mt-0.5">
+          {subValue}
+        </p>
+      )}
     </div>
   </div>
 );

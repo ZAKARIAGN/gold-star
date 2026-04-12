@@ -1,13 +1,18 @@
 import React, { useState } from "react";
-import {useNavigate} from "react-router-dom"
+import { useNavigate } from "react-router-dom";
 import { addReservation } from "../../../Services/ReservationService";
 import ErrMsg from "../../../Components/ErrMsg";
+import {
+  Calendar,
+  Clock,
+  Phone,
+  Users,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 
 const ReservationForm = () => {
   const [reservation, setReservation] = useState({
-    f_client_name: "",
-    l_client_name: "",
-    client_email: "",
     client_phone: "",
     reservation_date: "",
     reservation_time: "",
@@ -15,210 +20,159 @@ const ReservationForm = () => {
     note: "",
   });
 
-  const [err,setErr] = useState({})
-  const [loading,setLoading] = useState(false);
-  const navigate = useNavigate()
+  const [err, setErr] = useState({});
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-
-  const haddleChange = (e) => {
+  const handleChange = (e) => {
     const { name, value } = e.target;
-    setReservation({ ...reservation, [name]: value });
+    setReservation((prev) => ({ ...prev, [name]: value }));
   };
 
-
-  const haddleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    try{
-      setErr({})
-      await addReservation(reservation,setErr,navigate);
-    }catch(e){
-      console.log(e)
-    }finally{
-      setLoading(false)
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setErr({});
+    try {
+      await addReservation(reservation, setErr, navigate);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
-  }
-
-
+  };
 
   return (
-    <div className="w-full min-h-screen p-6 flex justify-center items-center text-[#e5e7eb]">
-      <form className="w-full max-w-4xl bg-[#1a1612] rounded-2xl p-8 md:p-12 border border-[#544A40] shadow-2xl" onSubmit={haddleSubmit}>
-        {/* Header Section */}
-        <div className="mb-10 text-center">
-          <h2 className="text-3xl font-serif font-semibold text-[#d4af37]">
-            Book Your Table
+    <section className="w-full min-h-screen flex justify-center items-center px-6 py-24 bg-[#050505] relative overflow-hidden">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37]/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="w-full max-w-5xl bg-white/[0.02] backdrop-blur-3xl rounded-[3.5rem] p-8 md:p-20 border border-white/5 shadow-2xl relative z-10">
+        <div className="flex flex-col items-center text-center mb-20">
+          <div className="flex items-center gap-3 mb-6">
+            <Sparkles size={14} className="text-[#D4AF37]" />
+            <span className="text-[#D4AF37] text-[10px] font-black tracking-[0.6em] uppercase">
+              Table d'Exception
+            </span>
+          </div>
+          <h2 className="text-5xl md:text-7xl font-serif text-white">
+            Détails de votre{" "}
+            <span className="italic font-light text-[#D4AF37] drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+              Visite
+            </span>
           </h2>
-          <p className="text-gray-400 mt-2">Experience fine dining with us</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {/* Date Picker */}
-          <div className="flex flex-col gap-2">
-            <label className="text-sm uppercase tracking-wider text-gray-400 font-medium">
-              Choose a Date
-            </label>
-            <input
-              type="date"
-              onChange={haddleChange}
-              name="reservation_date"
-              value={reservation.reservation_date}
-              className="w-full border-b-2 border-[#544A40] bg-transparent py-2 focus:border-[#d4af37] outline-none transition-colors"
-            />
-            <ErrMsg msg={err.reservation_date?.[0]} />
-          </div>
-
-          {/* Time Picker */}
-          <div className="flex flex-col gap-2">
-            <label className="text-sm uppercase tracking-wider text-gray-400 font-medium">
-              Choose a Time
-            </label>
-            <input
-              type="time"
-              name="reservation_time"
-              onChange={haddleChange}
-              value={reservation.reservation_time}
-              className="w-full border-b-2 border-[#544A40] bg-transparent py-2 focus:border-[#d4af37] outline-none transition-colors"
-            />
-            <ErrMsg msg={err.reservation_time?.[0]} />
-          </div>
-
-          {/* Guest Count */}
-          <div className="flex flex-col gap-2">
-            <label className="text-sm uppercase tracking-wider text-gray-400 font-medium">
-              Guests
-            </label>
-            <input
-              type="number"
-              onChange={haddleChange}
-              name="number_of_person"
-              value={reservation.number_of_person}
-              min="1"
-              placeholder="2"
-              className="w-full border-b-2 border-[#544A40] bg-transparent py-2 focus:border-[#d4af37] outline-none transition-colors"
-            />
-            <ErrMsg msg={err.number_of_person?.[0]} />
-          </div>
-        </div>
-
-        <hr className="border-[#544A40] mb-10 opacity-30" />
-
-        {/* Contact Details */}
-        <div className="space-y-8">
-          <h3 className="text-xl font-medium mb-6">Contact Details</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-            <div className="group">
-              <label className="block text-xs text-gray-500 mb-1 group-focus-within:text-[#d4af37]">
-                First Name
+        <form onSubmit={handleSubmit} className="space-y-16">
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+            <div className="flex flex-col gap-4">
+              <label className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] font-black">
+                <Calendar size={14} /> Date Prévue
               </label>
               <input
-                type="text"
-                name="f_client_name"
-                value={reservation.f_client_name}
-                onChange={haddleChange}
-                className="w-full bg-[#29241F] border border-[#544A40] rounded-lg p-3 focus:ring-1 focus:ring-[#d4af37] outline-none transition-all"
+                type="date"
+                name="reservation_date"
+                value={reservation.reservation_date}
+                onChange={handleChange}
+                className="bg-white/[0.03] border border-white/10 rounded-2xl px-8 py-5 text-white focus:border-[#D4AF37]/50 focus:bg-white/[0.05] outline-none transition-all font-medium appearance-none"
               />
-              <ErrMsg msg={err.f_client_name?.[0]} />
+              <ErrMsg msg={err.reservation_date?.[0]} />
             </div>
-            <div className="group">
-              <label className="block text-xs text-gray-500 mb-1 group-focus-within:text-[#d4af37]">
-                Last Name
+
+            <div className="flex flex-col gap-4">
+              <label className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] font-black">
+                <Clock size={14} /> Heure de Table
               </label>
               <input
-                type="text"
-                name="l_client_name"
-                onChange={haddleChange}
-                value={reservation.l_client_name}
-                className="w-full bg-[#29241F] border border-[#544A40] rounded-lg p-3 focus:ring-1 focus:ring-[#d4af37] outline-none transition-all"
+                type="time"
+                name="reservation_time"
+                value={reservation.reservation_time}
+                onChange={handleChange}
+                className="bg-white/[0.03] border border-white/10 rounded-2xl px-8 py-5 text-white focus:border-[#D4AF37]/50 focus:bg-white/[0.05] outline-none transition-all font-medium appearance-none"
               />
-              <ErrMsg msg={err.l_client_name?.[0]} />
+              <ErrMsg msg={err.reservation_time?.[0]} />
             </div>
-            <div className="group">
-              <label className="block text-xs text-gray-500 mb-1 group-focus-within:text-[#d4af37]">
-                Email Address
-              </label>
-              <input
-                type="email"
-                name="client_email"
-                onChange={haddleChange}
-                value={reservation.client_email}
-                
-                className="w-full bg-[#29241F] border border-[#544A40] rounded-lg p-3 focus:ring-1 focus:ring-[#d4af37] outline-none transition-all"
-              />
-              <ErrMsg msg={err.client_email?.[0]} />
-            </div>
-            <div className="group">
-              <label className="block text-xs text-gray-500 mb-1 group-focus-within:text-[#d4af37]">
-                Phone Number
+
+            <div className="flex flex-col gap-4">
+              <label className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] font-black">
+                <Phone size={14} /> Contact Direct
               </label>
               <input
                 type="tel"
                 name="client_phone"
                 value={reservation.client_phone}
-                onChange={haddleChange}
-                className="w-full bg-[#29241F] border border-[#544A40] rounded-lg p-3 focus:ring-1 focus:ring-[#d4af37] outline-none transition-all"
+                onChange={handleChange}
+                placeholder="06 -- -- -- --"
+                className="bg-white/[0.03] border border-white/10 rounded-2xl px-8 py-5 text-white focus:border-[#D4AF37]/50 focus:bg-white/[0.05] outline-none transition-all font-medium placeholder:text-gray-600"
               />
               <ErrMsg msg={err.client_phone?.[0]} />
             </div>
+
+            <div className="flex flex-col gap-4">
+              <label className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] font-black">
+                <Users size={14} /> Nombre de Convives
+              </label>
+              <input
+                type="number"
+                name="number_of_person"
+                value={reservation.number_of_person}
+                onChange={handleChange}
+                placeholder="2"
+                className="bg-white/[0.03] border border-white/10 rounded-2xl px-8 py-5 text-white focus:border-[#D4AF37]/50 focus:bg-white/[0.05] outline-none transition-all font-medium placeholder:text-gray-600"
+              />
+              <ErrMsg msg={err.number_of_person?.[0]} />
+            </div>
           </div>
 
-          <div className="mt-6">
-            <label className="block text-xs text-gray-500 mb-1">
-              Special Requests (Optional)
+          <div className="flex flex-col gap-4">
+            <label className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] font-black">
+              <MessageSquare size={14} /> Notes Particulières
             </label>
             <textarea
               name="note"
-              value={reservation.note}
               rows="3"
-              onChange={haddleChange}
-              className="w-full bg-[#29241F] border border-[#544A40] rounded-lg p-3 focus:ring-1 focus:ring-[#d4af37] outline-none transition-all resize-none"
-              placeholder="e.g. Birthday, food allergies..."
-            ></textarea>
+              value={reservation.note}
+              onChange={handleChange}
+              placeholder="Allergies, anniversaire, ou préférence de table..."
+              className="bg-white/[0.03] border border-white/10 rounded-[2rem] px-8 py-6 text-white focus:border-[#D4AF37]/50 focus:bg-white/[0.05] outline-none transition-all font-medium resize-none placeholder:text-gray-600"
+            />
             <ErrMsg msg={err.note?.[0]} />
           </div>
-        </div>
 
-        <button
-            type="submit"
-            disabled={loading}
-            className={`w-full mt-6 py-3 rounded-xl font-semibold transition-all duration-300 
-        ${
-          loading
-            ? "bg-gray-600 cursor-not-allowed"
-            : "bg-amber-400 hover:bg-amber-500 hover:scale-[1.02]"
-        }`}
-          >
-            {loading ? (
-              <div className="flex items-center justify-center gap-2">
-                <svg
-                  className="animate-spin h-5 w-5 text-black"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8v8z"
-                  />
-                </svg>
-                Creation...
+          <div className="flex justify-center pt-16">
+            <button
+              type="submit"
+              disabled={loading}
+              className="relative group overflow-hidden p-[1px] rounded-full transition-all duration-700 active:scale-95 disabled:opacity-70 shadow-[0_0_30px_rgba(212,175,55,0.05)] hover:shadow-[0_0_50px_rgba(212,175,55,0.2)]"
+            >
+              {/* Border Layer (Shimmer) */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-r from-[#8B6508] via-[#FFD700] to-[#8B6508] ${loading ? "animate-[shimmer_1.5s_infinite]" : "animate-[shimmer_4s_infinite]"}`}
+              />
+
+              {/* Inner Body - Inset 1px exactly */}
+              <div className="relative bg-black rounded-full transition-all duration-500 group-hover:bg-transparent py-5 px-16 flex items-center justify-center min-w-[300px]">
+                <span className="relative z-10 uppercase text-[10px] font-black tracking-[0.5em] text-[#D4AF37] group-hover:text-black transition-all duration-500">
+                  {loading ? (
+                    <span className="animate-pulse italic">
+                      Traitement Royal...
+                    </span>
+                  ) : (
+                    "Confirmer la Réservation"
+                  )}
+                </span>
               </div>
-            ) : (
-              "create reservation"
-            )}
-          </button>
-      </form>
-    </div>
+            </button>
+          </div>
+        </form>
+
+        <div className="mt-20 pt-10 border-t border-white/5 flex justify-center">
+          <p className="text-[10px] text-gray-600 font-black uppercase tracking-[0.6em]">
+            Palais Royal — Excellence Gastronomique
+          </p>
+        </div>
+      </div>
+    </section>
   );
 };
 

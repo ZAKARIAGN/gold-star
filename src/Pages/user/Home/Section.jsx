@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { GetAllProducts } from "../../../Services/ProductService";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 const Section = () => {
   const [dishes, setDishes] = useState([]);
@@ -20,33 +21,47 @@ const Section = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center bg-[var(--mainBg)] text-white overflow-hidden">
-      <div className="flex flex-col items-center gap-4 py-24 text-center">
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: "0.1em" }}
-          whileInView={{ opacity: 1, letterSpacing: "0.4em" }}
-          transition={{ duration: 1 }}
-          style={{ fontFamily: "Esmarya" }}
-          className="text-[var(--titleColor)] text-lg uppercase"
+    <div className="flex flex-col items-center bg-[#050505] text-white overflow-hidden py-32 relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent" />
+
+      <div className="flex flex-col items-center gap-4 mb-28 text-center px-4 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center gap-4 mb-2"
         >
-          Our Creations
-        </motion.p>
-        <h1 style={{ fontFamily: "ZenithaClassic" }} className="text-6xl md:text-7xl">
-          Signature{" "}
-          <span className="bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-800 bg-clip-text text-transparent">
-            Dishes
+          <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+          <div className="flex items-center gap-2">
+            <Sparkles size={14} className="text-[#D4AF37] animate-pulse" />
+            <p className="text-[#D4AF37] text-[11px] font-black tracking-[0.5em] uppercase">
+              L'Art Culinaire
+            </p>
+          </div>
+          <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
+        </motion.div>
+
+        <h2 className="text-5xl md:text-8xl font-serif text-white">
+          Nos{" "}
+          <span className="italic font-light text-[#D4AF37] drop-shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+            Signatures
           </span>
-        </h1>
-        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[var(--titleColor)] to-transparent mt-4"></div>
+        </h2>
+
+        <p className="max-w-xl text-gray-400 text-sm md:text-base font-medium leading-relaxed mt-6 tracking-wide">
+          Une immersion dans le raffinement andalou, où chaque ingrédient est
+          choisi pour sa noblesse et son caractère unique.
+        </p>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-x-10 gap-y-20 max-w-7xl px-6">
+      <div className="flex flex-wrap justify-center gap-x-16 gap-y-32 max-w-7xl px-6 relative z-10">
         {dishes.slice(0, 3).map((dishe, index) => {
           let img_url = "";
           if (dishe?.img) {
-            img_url = dishe.img.startsWith("data:") || dishe.img.startsWith("http")
-              ? dishe.img
-              : `http://localhost:8000/${dishe.img}`;
+            img_url =
+              dishe.img.startsWith("data:") || dishe.img.startsWith("http")
+                ? dishe.img
+                : `http://localhost:8000/${dishe.img}`;
           }
 
           return (
@@ -55,62 +70,78 @@ const Section = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.15 }}
-              className="group relative w-full sm:w-[350px] flex flex-col items-center"
+              transition={{ duration: 1, delay: index * 0.2 }}
+              className="group relative w-full sm:w-[380px] flex flex-col items-center"
             >
-              <div className="relative w-full h-[450px] overflow-hidden rounded-t-2xl border-x border-t border-white/10 shadow-2xl">
+              <div className="relative w-full h-[520px] overflow-hidden rounded-[2.5rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
                 <div
                   style={{ backgroundImage: `url(${img_url})` }}
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-out group-hover:scale-110"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-[1.5s] ease-out group-hover:scale-110"
                 ></div>
-                
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--mainBg)] via-transparent to-transparent opacity-90"></div>
 
-                <span className="absolute top-6 right-6 bg-black/40 backdrop-blur-md text-yellow-500 px-5 py-1.5 rounded-full text-xs font-black tracking-widest border border-yellow-500/20 shadow-xl">
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+
+                <span className="absolute top-8 right-8 bg-[#0A0A0A]/80 backdrop-blur-xl text-[#D4AF37] px-6 py-2.5 rounded-full text-[12px] font-black tracking-widest border border-[#D4AF37]/30 shadow-2xl">
                   {dishe.price} DH
                 </span>
               </div>
 
-                <div className="relative z-10 -mt-10 w-[90%] bg-zinc-900/90 backdrop-blur-lg border border-white/10 rounded-2xl p-6 text-center shadow-2xl transition-all duration-500 group-hover:border-[var(--titleColor)]/50 group-hover:-translate-y-2">
-                    <span className="text-[9px] tracking-[0.4em] uppercase text-yellow-600 font-bold mb-2 block">
-                    {dishe.categories?.cat || "Chef's Special"}
-                    </span>
-                    <h3
-                    style={{ fontFamily: "ZenithaClassic" }}
-                    className="text-2xl text-white/95 group-hover:text-[var(--titleColor)] transition-colors"
-                    >
-                    {dishe.name}
-                    </h3>
-                    <div className="w-8 h-[1px] bg-yellow-600/30 mx-auto my-4 transition-all duration-500 group-hover:w-16 group-hover:bg-yellow-500"></div>
-                    <p className="text-[11px] text-gray-400 font-light leading-relaxed italic line-clamp-2 px-2">
-                    "{dishe.description}"
-                    </p>
-                    
-                    <button className="mt-6 text-[10px] tracking-[0.3em] uppercase text-yellow-600 font-bold border-b border-yellow-600/0 hover:border-yellow-600 transition-all duration-300">
-                    Discover Details
-                    </button>
-                </div>
-              
-              <div className="absolute -bottom-4 w-1/2 h-1/2 bg-yellow-600/10 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+              <div className="relative z-10 -mt-20 w-[90%] bg-[#0A0A0A] border border-[#D4AF37]/20 rounded-[2rem] p-10 text-center shadow-[0_30px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-700 group-hover:border-[#D4AF37]/50 group-hover:-translate-y-4">
+                <span className="text-[10px] tracking-[0.4em] uppercase text-[#D4AF37] font-black mb-4 block opacity-80">
+                  {dishe.categories?.cat || "Chef's Selection"}
+                </span>
+
+                <h3 className="text-3xl font-serif text-white mb-5 group-hover:text-[#D4AF37] transition-colors duration-500">
+                  {dishe.name}
+                </h3>
+
+                <p className="text-[13px] text-gray-400 font-medium leading-relaxed italic line-clamp-2 px-4 mb-8">
+                  "{dishe.description}"
+                </p>
+
+                <button className="relative inline-flex items-center gap-3 text-[10px] tracking-[0.3em] uppercase text-white font-black group/btn overflow-hidden transition-all duration-300">
+                  <span className="relative z-10 group-hover/btn:text-[#D4AF37]">
+                    Détails du plat
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    className="text-[#D4AF37] group-hover/btn:translate-x-2 transition-transform duration-500"
+                  />
+                </button>
+              </div>
             </motion.div>
           );
         })}
       </div>
 
       <motion.div
-         whileHover={{ scale: 1.05 }}
-         whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="mt-40 relative z-10 flex justify-center"
       >
         <Link
-            to={"/menu"}
-            className="inline-block border border-[var(--titleColor)] w-72 rounded-full py-4 px-8 mt-32 mb-20 tracking-[0.4em] text-center text-sm font-bold text-[var(--titleColor)] overflow-hidden relative group transition-all duration-500"
-            style={{ fontFamily: "Esmarya" }}
+          to="/user/menu"
+          className="relative group flex items-center justify-center px-24 py-7 overflow-hidden rounded-full transition-all duration-700 hover:shadow-[0_0_50px_rgba(212,175,55,0.2)]"
         >
-            <span className="relative z-10 transition-colors duration-500 group-hover:text-black">VIEW FULL MENU</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[var(--titleColor)] to-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+          {/* The Animated Border (The Gradient) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#8B6508] via-[#FFD700] to-[#8B6508] animate-[shimmer_4s_infinite]" />
+
+          {/* Inner Background (Black to Transparent on hover) */}
+          <div className="absolute inset-[1px] bg-black rounded-full group-hover:bg-transparent transition-all duration-500" />
+
+          {/* Text Layer */}
+          <span className="relative z-10 text-[#D4AF37] group-hover:text-black font-black text-[11px] tracking-[0.5em] uppercase transition-all duration-500">
+            Voir le Menu Complet
+          </span>
+
+          {/* Subtle Glow Overlay */}
+          <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </Link>
       </motion.div>
+
+      <div className="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-black to-transparent pointer-events-none" />
     </div>
   );
 };

@@ -2,6 +2,16 @@ import { HandleErr } from "../Components/HAndleErr";
 import { ToJson } from "../Components/ToJson";
 import Api from "./api";
 
+
+export const addOrder = async (order,setErr) => {
+  try {
+    const res = await Api.post("/orders",order);
+    return res.data.orders;
+  } catch (err) {
+    HandleErr(err, setErr);
+  }
+};
+
 export const getAllOrders = async (setErr) => {
   try {
     const res = await Api.get("/orders");
@@ -10,6 +20,17 @@ export const getAllOrders = async (setErr) => {
     HandleErr(err, setErr);
   }
 };
+
+
+
+export const getOrderByUser = async  (setErr) => {
+  try{
+    const res = await Api.get("/ordersByUser");
+    return res.data.orders;
+  }catch(err){
+    HandleErr(err,setErr);
+  }
+}
 
 export const searchOrder = async (query, setErr) => {
   try {
